@@ -1,0 +1,7 @@
+__pycache__/
+data/raw/
+results/*
+!results/matrix_small.jsonl
+!results/matrix_large.jsonl
+!results/curve_*.txt
+!results/ablate_*.txt
