@@ -1,0 +1,41 @@
+  eski: text+base              C=0.1  acc=0.567
+  eski: text+base              C=1.0  acc=0.569
+  base                         C=0.1  acc=0.562
+  base                         C=1.0  acc=0.571
+  base+mxc                     C=0.1  acc=0.567
+  base+mxc                     C=1.0  acc=0.573
+  base+mxc+diff                C=0.1  acc=0.553
+  base+mxc+diff                C=1.0  acc=0.562
+  base+mxc+probe               C=0.1  acc=0.579
+  base+mxc+probe               C=1.0  acc=0.583
+  base+mxc+diff+probe          C=0.1  acc=0.574
+  base+mxc+diff+probe          C=1.0  acc=0.570
+  text+base+mxc+diff+probe     C=0.1  acc=0.577
+  text+base+mxc+diff+probe     C=1.0  acc=0.576
+
+=== Ablasyon (harness) ===
+                features     C  acc λ=0     ±  cost λ=0  acc λ=0.1  cost λ=0.1
+         eski: text+base 0.100    0.567 0.009     3.553      0.551       2.738
+         eski: text+base 1.000    0.569 0.011     3.497      0.553       2.821
+                    base 0.100    0.562 0.004     3.549      0.553       2.732
+                    base 1.000    0.571 0.003     3.390      0.556       2.774
+                base+mxc 0.100    0.567 0.005     3.478      0.542       2.670
+                base+mxc 1.000    0.573 0.005     3.393      0.548       2.662
+           base+mxc+diff 0.100    0.553 0.005     3.772      0.546       2.742
+           base+mxc+diff 1.000    0.562 0.012     4.416      0.553       2.788
+          base+mxc+probe 0.100    0.579 0.004     4.187      0.553       3.179
+          base+mxc+probe 1.000    0.583 0.007     4.284      0.553       3.236
+     base+mxc+diff+probe 0.100    0.574 0.008     4.538      0.550       3.236
+     base+mxc+diff+probe 1.000    0.570 0.007     5.123      0.552       3.285
+text+base+mxc+diff+probe 0.100    0.577 0.010     4.555      0.549       3.239
+text+base+mxc+diff+probe 1.000    0.576 0.004     5.057      0.557       3.191
+
+=== Taban çizgileri ===
+                    accuracy  mean_cost
+policy                                 
+oracle                 0.690      2.527
+rule:table             0.570      4.078
+rule:hand              0.503      2.830
+fixed:react            0.453      7.453
+fixed:plan_execute     0.403      8.830
+fixed:cot              0.380      2.064

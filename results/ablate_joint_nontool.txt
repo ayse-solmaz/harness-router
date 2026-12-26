@@ -1,0 +1,41 @@
+  eski: text+base              C=0.1  acc=0.793
+  eski: text+base              C=1.0  acc=0.787
+  base                         C=0.1  acc=0.793
+  base                         C=1.0  acc=0.787
+  base+mxc                     C=0.1  acc=0.793
+  base+mxc                     C=1.0  acc=0.773
+  base+mxc+diff                C=0.1  acc=0.733
+  base+mxc+diff                C=1.0  acc=0.687
+  base+mxc+probe               C=0.1  acc=0.720
+  base+mxc+probe               C=1.0  acc=0.673
+  base+mxc+diff+probe          C=0.1  acc=0.720
+  base+mxc+diff+probe          C=1.0  acc=0.687
+  text+base+mxc+diff+probe     C=0.1  acc=0.720
+  text+base+mxc+diff+probe     C=1.0  acc=0.700
+
+=== Ablasyon (model+harness, araç hariç) ===
+                features     C  acc λ=0     ±  cost λ=0  acc λ=0.1  cost λ=0.1
+         eski: text+base 0.100    0.793 0.009     3.133      0.773       2.996
+         eski: text+base 1.000    0.787 0.019     4.407      0.773       2.711
+                    base 0.100    0.793 0.009     3.133      0.760       2.927
+                    base 1.000    0.787 0.009     4.077      0.780       2.713
+                base+mxc 0.100    0.793 0.009     3.334      0.733       2.645
+                base+mxc 1.000    0.773 0.009     5.007      0.693       2.036
+           base+mxc+diff 0.100    0.733 0.009     6.494      0.720       2.413
+           base+mxc+diff 1.000    0.687 0.009     8.954      0.633       2.088
+          base+mxc+probe 0.100    0.720 0.016     6.569      0.740       3.258
+          base+mxc+probe 1.000    0.673 0.019     7.201      0.647       2.445
+     base+mxc+diff+probe 0.100    0.720 0.000     7.442      0.707       2.894
+     base+mxc+diff+probe 1.000    0.687 0.019     9.251      0.627       2.488
+text+base+mxc+diff+probe 0.100    0.720 0.000     7.394      0.713       2.939
+text+base+mxc+diff+probe 1.000    0.700 0.033     9.125      0.647       2.585
+
+=== Taban çizgileri ===
+                                   accuracy  mean_cost
+policy                                                
+oracle                                0.900      0.944
+fixed:qwen2.5:7b+cot                  0.820      4.913
+fixed:qwen2.5:7b+react                0.720     18.066
+fixed:qwen2.5:7b+direct               0.700      1.893
+fixed:qwen2.5:7b+constrained          0.660      2.477
+fixed:qwen2.5:7b+self_consistency     0.660     15.071

@@ -1,0 +1,29 @@
+
+=== model+harness | doğruluk (maliyet) ===
+                                  20            40            80            120           160
+sabit (eğitimde en iyi)  0.679 (6.89)  0.715 (7.60)  0.735 (5.32)  0.735 (5.32)  0.735 (5.32)
+tablo kuralı             0.710 (4.13)  0.723 (3.89)  0.730 (4.82)  0.728 (4.50)  0.729 (4.07)
+router                   0.693 (7.60)  0.699 (6.41)  0.725 (5.80)  0.743 (4.60)  0.741 (4.59)
+router+mxc               0.692 (7.69)  0.700 (6.52)  0.730 (6.30)  0.739 (5.37)  0.740 (5.09)
+router+probe             0.684 (9.09)  0.686 (8.89)  0.725 (8.79)  0.745 (8.47)  0.737 (8.64)
+router λ=0.05            0.741 (3.55)  0.745 (3.38)  0.745 (3.38)  0.745 (3.38)  0.745 (3.38)
+
+sabit seçenekler:
+  qwen2.5:7b+cot                   0.735 (5.32)
+  qwen2.5:7b+self_consistency      0.680 (16.03)
+  qwen2.5:7b+react                 0.665 (18.45)
+  qwen2.5:7b+plan_execute          0.640 (19.24)
+  qwen2.5:7b+constrained           0.565 (2.50)
+  qwen2.5:1.5b+cot                 0.510 (0.76)
+  oracle                           0.835 (1.65)
+
+fark, 160 eğitim görevi, %95 aralık (puan):
+  tablo kuralı   - qwen2.5:7b+cot            -0.6  [-4.0, +2.6]
+  router         - tablo kuralı              +1.2  [-0.2, +2.7]
+  router         - qwen2.5:7b+cot            +0.6  [-3.4, +4.6]
+  router+mxc     - tablo kuralı              +1.1  [-0.3, +2.6]
+  router+mxc     - qwen2.5:7b+cot            +0.5  [-3.4, +4.5]
+  router+probe   - tablo kuralı              +0.8  [-0.8, +2.4]
+  router+probe   - qwen2.5:7b+cot            +0.2  [-3.7, +4.1]
+  router λ=0.05  - tablo kuralı              +1.6  [+0.5, +2.9]
+  router λ=0.05  - qwen2.5:7b+cot            +1.0  [-3.0, +5.0]
