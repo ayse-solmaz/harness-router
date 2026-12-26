@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>harness deneme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/gorseller.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+<style>
+.screen{max-width:1120px;margin-inline:auto;padding:var(--space-7) var(--space-4)}
+.cols{display:grid;gap:var(--space-5);align-items:start}
+.form,#out{display:grid;gap:var(--space-4);min-width:0}#out{gap:var(--space-3)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3)}
+.field textarea{min-height:128px;resize:vertical}#s,#s option{text-transform:none}option{background:var(--solid);color:var(--text)}
+.ans{font:var(--type-section);overflow-wrap:anywhere;white-space:pre-wrap}
+.code{font:500 .8125rem/1.6 ui-monospace,Consolas,monospace;background:var(--solid);border-radius:var(--radius-control);padding:var(--space-3);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#st:empty{display:none}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:var(--type-button)}details .stack{margin-top:var(--space-1)}
+@media(min-width:900px){.screen{margin-inline:auto;padding:var(--space-7) var(--space-6)}.cols{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="ambient" aria-hidden="true"><i></i></div>
+<main class="screen">
+<header class="head"><div class="row"><h1 class="t-title">harness deneme</h1><button class="btn btn-secondary btn-sm" id="tema" type="button"></button></div>
+<p class="t-body">bir soru sor, küçük modelin onu nasıl çözdüğünü gör.</p></header>
+<div class="cols">
+<section class="glass card form" aria-label="soru">
+<label class="field">hazır soru <select id="s" class="keep-case"><option value="">kendi sorumu yazacağım</option></select></label>
+<label class="field">soru <textarea id="q" placeholder="ingilizce sorular daha iyi sonuç verir"></textarea></label>
+<label class="field">tür <select id="c"><option value="">kendisi anlasın</option><option value="math">matematik</option><option value="code">kod</option><option value="tool">bilgi arama</option></select></label>
+<div class="duo"><label class="field">model <select id="m"><option value="auto">otomatik</option></select></label>
+<label class="field">harness <select id="h"><option value="auto">otomatik</option></select></label></div>
+<div class="duo"><button class="btn btn-primary" id="go" type="button">çalıştır</button><button class="btn btn-secondary" id="all" type="button">hepsini karşılaştır</button></div>
+</section>
+<section aria-label="sonuç" class="stack"><div id="st" role="status"></div><div id="out"></div></section>
+</div></main><script>
+const $=i=>document.getElementById(i),CN={math:'matematik',code:'kod',tool:'bilgi arama'};
+const HN={direct:'direkt cevap',cot:'adım adım (cot)',react:'araç kullanan (react)',plan_execute:'planla ve uygula',constrained:'kalıba uyan (json)',self_consistency:'çoğunluk oyu (3 deneme)'};
+let I;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const opt=(s,v,t)=>{const o=el('option',t);o.value=v;s.append(o)};
+const say=(t,bad)=>{const n=el('p',t,'notice'+(bad?' notice-danger':''));$('st').replaceChildren(n)};
+const think=t=>{const d=el('div',null,'glass card think'),o=el('span',null,'o h');o.setAttribute('aria-hidden','true');d.append(o,el('p',t,'t-card'));$('st').replaceChildren(d)};
+const blank=()=>{const d=el('div',null,'glass card empty');d.append(el('p','henüz cevap yok','t-card'),el('p','bir soru seç, sonra çalıştır.','t-small'));$('st').replaceChildren(d)};
+const tema=()=>$('tema').textContent=document.documentElement.dataset.theme=='light'?'koyu mod':'açık mod';
+$('tema').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('tema',r.dataset.theme)}catch{}tema()};tema();blank();
+fetch('/api/info').then(r=>r.json()).then(d=>{I=d;
+ d.samples.forEach((t,i)=>opt($('s'),i,CN[t.category]+': '+t.question.replace(/\s+/g,' ').slice(0,80)));
+ d.models.forEach(m=>opt($('m'),m,m));d.harnesses.forEach(h=>opt($('h'),h,HN[h]||h));
+}).catch(()=>say('sunucuya ulaşılamadı. sayfayı yenile.',1));
+$('s').onchange=e=>{const t=I.samples[e.target.value];$('q').value=t?t.question:'';$('c').value=t?t.category:''};
+async function one(h,compare){const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value,category:$('c').value,model:$('m').value,harness:h,compare})});
+ const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+function show(d){const k=el('article',null,'glass card stack enter'),t=el('div',null,'row'),code=d.category=='code';
+ t.append(el('h2',HN[d.harness]||d.harness,'t-card'));
+ if(d.correct!=null)t.append(el('span',d.correct?'doğru':'yanlış','badge '+(d.correct?'badge-ok':'badge-danger')));
+ k.append(t,d.error?el('p','cevap çıkmadı: '+d.error,'notice notice-danger'):el(code?'pre':'p',d.answer||'boş cevap',code?'code':'ans keep-case'));
+ if(d.correct===false&&d.expected)k.append(el('p','doğru cevap: '+d.expected,'t-body'));
+ k.append(el('p',`${d.model}${d.auto?', otomatik seçildi':''}. testlerde ${d.measured_n} sorunun %${Math.round(d.measured*100)} kadarını bildi.`,'t-small'));
+ const x=el('details'),b=el('div',null,'stack');x.append(el('summary','adımları göster'),b);
+ b.append(el('p',`${d.seconds} sn, ${d.tokens} token, ${d.calls} model çağrısı`,'t-small'));
+ d.trace.forEach((s,i)=>b.append(el('p','adım '+(i+1),'t-label'),el('pre',s.out||s.event||'','code')));
+ k.append(x);$('out').append(k)}
+async function go(list,compare){if(!$('q').value.trim()){say('önce bir soru yaz ya da hazır soru seç.',1);$('q').focus();return}
+ const b=['go','all','q','s','c','m','h'].map($);b.forEach(x=>x.disabled=true);$('out').replaceChildren();
+ try{for(const h of list){think(h=='auto'?'düşünüyor…':HN[h]+' deneniyor…');show(await one(h,compare))}$('st').replaceChildren()}
+ catch(e){say('olmadı: '+e.message,1)}finally{b.forEach(x=>x.disabled=false)}}
+$('go').onclick=()=>go([$('h').value]);$('all').onclick=()=>go(I.harnesses,true);
+</script></body></html>
