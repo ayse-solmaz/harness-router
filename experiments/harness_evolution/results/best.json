@@ -1,0 +1,10 @@
+{
+ "calculator_desc": "Evaluates a pure arithmetic expression with numbers only (+ - * / // % **, parentheses).",
+ "lookup_desc": "Returns the value stored for a key in the knowledge base. Input: a key such as <entity>_<attribute>.",
+ "show_facts": false,
+ "max_steps": 6,
+ "check_answer": true,
+ "check_message": "That number does not appear in any Observation.",
+ "invalid_message": "Invalid format. Use 'Action:'/'Action Input:' or 'Final Answer:'.",
+ "rules": []
+}

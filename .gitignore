@@ -5,3 +5,5 @@ results/*
 !results/matrix_large.jsonl
 !results/curve_*.txt
 !results/ablate_*.txt
+*.log
+experiments/**/pending.json
