@@ -16,6 +16,8 @@ sonuç verir? Bir router, soruya bakıp en iyi (model, harness) çiftini seçebi
 4. **Bu kuralın kazancı maliyette.** Her soruda 7B + `cot` kullanmaya göre %36,5 daha ucuz.
    Doğruluk farkı +1 puan, %95 aralık [−3, +5]; yani daha doğru olduğu söylenemez.
 
+Küçük modeli geliştirme denemeleri ayrı bir belgede: [experiments/README.md](experiments/README.md).
+
 ## Ölçümler
 
 Modeller: qwen2.5 0.5b, 1.5b, 3b, 7b (Ollama, yerel). Değerler doğruluk yüzdesi, parantez içi
